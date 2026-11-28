@@ -38,43 +38,76 @@ useEffect(() => {
 
   return (
     <>
-      <section id="center">
-        <div>
+      {/* header: title + nav buttons */}
+      <header className="header">
+        <div className="header-title">
+          
           <h1>Yield Tracker</h1>
           <p>Track your harvest yields efficiently</p>
         </div>
-      </section>
-      <section id= 'harvestCard'>
-        {showForm && <HarvestForm onAdded={() => {loadHarvests(); loadStats();}}/>}
+        <div className="header-nav">
+          <button >Home</button>
+          <button >Harvests</button>
+          <button >Trim Data</button>
+          <button >Supplies</button>
+          <button >Trends</button>
+        </div>
+      </header> 
+       {/* form toggle + form */}
+       {/* title row: "Harvests" + sort/search on the right */}
+      <div className='title-row'>
+        <h2>Harvests</h2>
+        {showForm && (
+          <div className="modal-overlay">
+            <HarvestForm
+              onAdded={() => {
+                loadHarvests();
+                loadStats();
+              }}
+            />
+          </div>
+        )}
+        <input
+            type="text"
+            placeholder="Search by cycle number or strain"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         <button onClick={() => setShowForm(!showForm)}>
           {showForm ? "Hide Form" : "Add Harvest"}
         </button>
-        <div>
-          <input 
-            type="text" 
-            placeholder="Search by cycle number or strain" 
-            value={searchTerm} 
-            onChange={(e) => setSearchTerm(e.target.value)} 
-          />
+      </div>
+      {/* card grid: only the mapped HarvestCards */}
+
+      <section id="harvestCard">
+        <div className='card-grid'>
+          
           {harvests
-            .filter((harvest) => 
-              harvest.cycle_number.toString().toLowerCase().includes(searchTerm.toLowerCase()) || 
-              harvest.strain?.toLowerCase().includes(searchTerm.toLowerCase())
+            .filter(
+              (harvest) =>
+                harvest.cycle_number
+                  .toString()
+                  .toLowerCase()
+                  .includes(searchTerm.toLowerCase()) ||
+                harvest.strain
+                  ?.toLowerCase()
+                  .includes(searchTerm.toLowerCase()),
             )
             .map((harvest) => (
-            <HarvestCard key={harvest.id} harvest={harvest} />
-          ))}
+              <HarvestCard key={harvest.id} harvest={harvest} />
+            ))}
         </div>
         {error && <p style={{ color: "red" }}>{error}</p>}
         {loading && <p>Loading...</p>}
-        {!loading && !error && harvests.length === 0 && <p>No harvests found.</p>}
+        {!loading && !error && harvests.length === 0 && (
+          <p>No harvests found.</p>
+        )}
       </section>
-      <section id='statsCard'>
-        <StatsCard stats={stats} error={statsError}
-        />
+      <section id="statsCard">
+        <StatsCard stats={stats} error={statsError} />
       </section>
     </>
-  )
+  );
 }
 
 

@@ -1,3 +1,38 @@
+:root {
+  --header-bg: #54750d;
+  --header-text: #eebf02;
+}
+
+
+
+
+/* HEADER
+   - full width, top of page
+   - title left, nav buttons in a row
+   - dark background, light text, padding */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 16px;
+}
+
+
+
+
+
+/* TITLE ROW
+   - below header
+   - title left: big, bold, bright
+   - sort dropdown right, with padding */
+
+/* CARD GRID
+   - columns adjust to screen width (2 on desktop, 1 on phone)
+   - gap scales with screen size
+   - each card: border, rounded corners, padding, background */
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
