@@ -79,7 +79,7 @@ useEffect(() => {
       </div>
       {/* card grid: only the mapped HarvestCards */}
 
-      <section id="harvestCard">
+      <section className="harvest-card">
         <div className='card-grid'>
           
           {harvests

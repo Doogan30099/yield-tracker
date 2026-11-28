@@ -19,7 +19,10 @@
   padding: 16px;
 }
 
-
+.header-nav {
+  display: flex;
+  gap: 16px;
+}
 
 
 
@@ -35,6 +38,9 @@
   padding: 16px;
 }
 
+
+
+
 /* CARD GRID
    - columns adjust to screen width (2 on desktop, 1 on phone)
    - gap scales with screen size
@@ -42,8 +48,22 @@
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  gap: clamp(16px, 2vw, 32px);
 }
+
+
+.harvest-card {
+  padding: 16px;
+  padding-bottom: 16px;
+  padding-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  gap: clamp(16px, 2vw, 32px);
+
+}
+
+
 
 .counter {
   font-size: 16px;
