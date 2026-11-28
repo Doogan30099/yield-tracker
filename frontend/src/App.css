@@ -28,10 +28,22 @@
    - title left: big, bold, bright
    - sort dropdown right, with padding */
 
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
 /* CARD GRID
    - columns adjust to screen width (2 on desktop, 1 on phone)
    - gap scales with screen size
    - each card: border, rounded corners, padding, background */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
 
 .counter {
   font-size: 16px;
