@@ -18,7 +18,7 @@ interface HarvestCardProps {
 function HarvestCard({harvest}: HarvestCardProps) {
   const [count, setCount] = useState(0);
   return (
-    <div>
+    <div className="harvest-card">
       <h2>Harvest Card</h2>
       <p>Strain Name: {harvest.strain}</p>
       <p>Yield: {harvest.grade_a_grams ?? 'N/A'}g</p>
