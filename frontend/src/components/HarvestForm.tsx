@@ -5,6 +5,7 @@ import { createHarvest } from "../api";
 
 interface HarvestFormProps {
     onAdded: () => void
+    onClose: () => void
 }
 
 
@@ -52,7 +53,8 @@ function HarvestForm(props: HarvestFormProps) {
       setExtractionGrams("");
       setPlantCount("");
       setAvgPotencyPct("");
-      props.onAdded()  
+      props.onAdded();
+      props.onClose();  
     } catch (error) {
       console.error("Failed to create harvest", error);
     }
@@ -62,7 +64,7 @@ function HarvestForm(props: HarvestFormProps) {
 
   return (
     <div>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="harvest-form">
         <label htmlFor="cycleNumber">Cycle Number</label>
         <input
           type="text"
@@ -139,7 +141,15 @@ function HarvestForm(props: HarvestFormProps) {
           Grams Per Plant:
           {gramsPerPlant !== null ? gramsPerPlant.toFixed(2) : "-"}
         </p>
-        <button type="submit">Add Harvest</button>
+        <div className="form-buttons">
+          <button type="submit">Add Harvest</button>
+          <button type="button" onClick={props.onClose}>Cancel</button>
+        </div>
+          
+          
+      
+        
+
       </form>
     </div>
   );

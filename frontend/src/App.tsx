@@ -6,6 +6,15 @@ import StatsCard from './components/StatsCard'
 import { getHarvests, getStats } from './api'
 import type { Harvest, Stats } from './types'
 
+//    /trim              -> Trim section (main trim dashboard)
+//    /trim/harvests  -> all harvests (the page we just built)
+//    /trim/data      -> all trim data
+//    /trim/supplies          -> Supplies section (main supplies dashboard)
+//    /trim/trends            -> Trends section (main trends dashboard)
+
+//1. import route,routes and Link from react router dom
+//2. turn each button into a link that points to its path 
+//3. below the header , a routes block with one route for trim/harvests that shows that Harvests page 
 
 function App() {
 
@@ -64,6 +73,10 @@ useEffect(() => {
                 loadHarvests();
                 loadStats();
               }}
+              onClose={() => {
+                setShowForm(false)
+              }}
+              
             />
           </div>
         )}
@@ -73,8 +86,7 @@ useEffect(() => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-        <button onClick={() => setShowForm(!showForm)}>
-          {showForm ? "Hide Form" : "Add Harvest"}
+        <button onClick={() => setShowForm(true)}>Add Harvest
         </button>
       </div>
       {/* card grid: only the mapped HarvestCards */}

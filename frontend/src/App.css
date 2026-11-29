@@ -1,17 +1,9 @@
-/* ===== RESET =====
-   Wipe out the browser's default styles so the design starts from zero.
-   - body: remove the default outside spacing around the page
-   - body: use one clean font for all the text
-*/
+
 body {
   margin: 0;
   font-family:Verdana, Geneva, Tahoma, sans-serif;
   background-color: #f8f8f8;
  }
-
-
-
-
 
 :root {
   --header-bg: #54750d;
@@ -21,13 +13,6 @@ body {
   --card-grid-bg: #65750d;
 }
 
-
-
-
-/* HEADER
-   - full width, top of page
-   - title left, nav buttons in a row
-   - dark background, light text, padding */
 .header {
   display: flex;
   justify-content: space-between;
@@ -66,13 +51,6 @@ body {
   ;
 }
 
-
-
-/* TITLE ROW
-   - below header
-   - title left: big, bold, bright
-   - sort dropdown right, with padding */
-
 .title-row {
   display: flex;
   justify-content: space-between;
@@ -80,13 +58,6 @@ body {
   padding: 16px;
 }
 
-
-
-
-/* CARD GRID
-   - columns adjust to screen width (2 on desktop, 1 on phone)
-   - gap scales with screen size
-   - each card: border, rounded corners, padding, background */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -95,13 +66,43 @@ body {
   padding: 16px;
 }
 
-
 .harvest-card {
   padding: 16px;
   border: 2px solid var(--card-border);
   border-radius: 8px;
   background: var(--card-bg);
 }
+  
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
 
+}  
+  
+/*.harvest-form
+   -stack fields from top to bottom 
+   -add even spacing between them 
+   -give it a light background with rounded edges 
+   -set a fixed width so it doesnt stretch */ 
+.harvest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  width: 400px;
+  padding: 16px;
+}
 
-
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: inherit;
+  
+}
