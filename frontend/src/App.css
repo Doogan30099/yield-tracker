@@ -1,8 +1,24 @@
+/* ===== RESET =====
+   Wipe out the browser's default styles so the design starts from zero.
+   - body: remove the default outside spacing around the page
+   - body: use one clean font for all the text
+*/
+body {
+  margin: 0;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  background-color: #f8f8f8;
+ }
+
+
+
+
+
 :root {
   --header-bg: #54750d;
   --header-text: #eebf02;
-  --border: #000401;
-  --code-bg: #23fc0160;
+  --card-border: #000401;
+  --card-bg: #85bc05;
+  --card-grid-bg: #65750d;
 }
 
 
@@ -25,6 +41,29 @@
   display: flex;
   gap: 16px;
   border-radius: 8px;
+}
+
+.header-nav button {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.header-nav button:hover {
+  background-color: var(--header-text);
+  color: var(--header-bg);
+}
+
+.header-title h1 {
+  font-size: 2.0rem;
+  margin: 0;
+}
+
+.header-title p {
+  font-size: 1rem
+  ;
 }
 
 
@@ -52,18 +91,16 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: clamp(16px, 2vw, 32px);
+  background-color: var(--card-grid-bg);
+  padding: 16px;
 }
 
 
 .harvest-card {
   padding: 16px;
-  padding-bottom: 16px;
-  padding-top: 16px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--card-border);
   border-radius: 8px;
-  background: var(--code-bg);
-  gap: clamp(16px, 2vw, 32px);
-
+  background: var(--card-bg);
 }
 
 
