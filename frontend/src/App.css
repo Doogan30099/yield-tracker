@@ -42,6 +42,11 @@ body {
   color: var(--header-bg);
 }
 
+.header-nav a.active {
+  background-color: var(--header-text);
+  color: var(--header-bg);
+}
+
 .header-title h1 {
   font-size: 2.0rem;
   margin: 0;
