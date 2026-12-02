@@ -1,7 +1,7 @@
-import {Route, Routes, Link} from 'react-router-dom'
+import {Route, Routes,} from 'react-router-dom'
 import './App.css'
 import HarvestsPage from './pages/HarvestsPage'
-
+import Header from './components/Header'
 
 //    /trim              -> Trim section (main trim dashboard)
 //    /trim/harvests  -> all harvests (the page we just built)
@@ -19,21 +19,7 @@ function App() {
 
   return (
     <>
-      {/* header: title + nav buttons */}
-      <header className="header">
-        <div className="header-title">
-          
-          <h1>Trim Department</h1>
-          <p>Track your harvest yields efficiently</p>
-        </div>
-        <div className="header-nav">
-          <Link to="/">Home</Link>
-          <Link to="/trim/harvests">Harvests</Link>
-          <Link to="/trim/data">Trim Data</Link>
-          <Link to="/trim/supplies">Supplies</Link>
-          <Link to="/trim/trends">Trends</Link>
-        </div>
-      </header> 
+      <Header />
       <Routes>
         <Route path="/trim/harvests" element={<HarvestsPage />} />
       </Routes>
