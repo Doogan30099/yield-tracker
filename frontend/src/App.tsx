@@ -1,19 +1,15 @@
-import {Route, Routes,} from 'react-router-dom'
+import {Route, Routes} from 'react-router-dom'
 import './App.css'
 import HarvestsPage from './pages/HarvestsPage'
+import HomePage from './pages/HomePage'
 import Header from './components/Header'
+import TrimData from './pages/TrimData'
+import TrimSupplies from './pages/TrimSupplies'
+import TrendsPage from './pages/TrendsPage'
 
-//    /trim              -> Trim section (main trim dashboard)
-//    /trim/harvests  -> all harvests (the page we just built)
-//    /trim/data      -> all trim data
-//    /trim/supplies          -> Supplies section (main supplies dashboard)
-//    /trim/trends            -> Trends section (main trends dashboard)
+ 
 
-//1. import route,routes and Link from react router dom
-//2. turn each button into a link that points to its path 
-//3. below the header , a routes block with one route for trim/harvests that shows that Harvests page 
-
-function App() {
+export default function App() {
 
  
 
@@ -21,11 +17,15 @@ function App() {
     <>
       <Header />
       <Routes>
+        <Route path="/" element={<HomePage />} />
         <Route path="/trim/harvests" element={<HarvestsPage />} />
+        <Route path="/trim/data" element={<TrimData />} />
+        <Route path="/trim/supplies" element={<TrimSupplies />} />
+        <Route path="/trim/trends" element={<TrendsPage />} />
       </Routes>
     </>
   )};
 
 
 
-export default App
+
