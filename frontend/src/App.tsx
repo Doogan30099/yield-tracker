@@ -7,15 +7,18 @@ import TrimData from './pages/TrimData'
 import TrimSupplies from './pages/TrimSupplies'
 import TrendsPage from './pages/TrendsPage'
 
- 
+ const trimLinks = {title: "Trim Department", links: [
+        { path: "/", label: "Home" },
+        { path: "/trim/harvests", label: "Harvests" },
+        { path: "/trim/data", label: "Trim Data" },
+        { path: "/trim/supplies", label: "Supplies" },
+        { path: "/trim/trends", label: "Trends" }
+      ]}
 
 export default function App() {
-
- 
-
   return (
     <>
-      <Header />
+      <Header title={trimLinks.title} links={trimLinks.links} />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/trim/harvests" element={<HarvestsPage />} />
