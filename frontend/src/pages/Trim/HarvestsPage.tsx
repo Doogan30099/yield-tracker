@@ -1,9 +1,9 @@
-import HarvestCard from '../components/HarvestCard'
+import HarvestCard from '../../components/HarvestCard'
 import { useState, useEffect  } from 'react'
-import HarvestForm from '../components/HarvestForm'
-import StatsCard from '../components/StatsCard'
-import { getHarvests, getStats } from '../api'
-import type { Harvest, Stats } from '../types'
+import HarvestForm from '../../components/HarvestForm'
+import StatsCard from '../../components/StatsCard'
+import { getHarvests, getStats } from '../../api'
+import type { Harvest, Stats } from '../../types'
 
 
 

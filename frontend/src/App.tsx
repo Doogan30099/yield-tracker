@@ -1,32 +1,32 @@
 import {Route, Routes} from 'react-router-dom'
 import './App.css'
-import HarvestsPage from './pages/HarvestsPage'
+import HarvestsPage from './pages/Trim/HarvestsPage'
 import HomePage from './pages/HomePage'
-import Header from './components/Header'
-import TrimData from './pages/TrimData'
-import TrimSupplies from './pages/TrimSupplies'
+import TrimData from './pages/Trim/TrimData'
+import TrimSupplies from './pages/Trim/TrimSupplies'
 import TrendsPage from './pages/TrendsPage'
-
- const trimLinks = {title: "Trim Department", links: [
-        { path: "/", label: "Home" },
-        { path: "/trim/harvests", label: "Harvests" },
-        { path: "/trim/data", label: "Trim Data" },
-        { path: "/trim/supplies", label: "Supplies" },
-        { path: "/trim/trends", label: "Trends" }
-      ]}
+import TrimLayout from './components/TrimLayout'
+import HomeLayout from './components/HomeLayout'
+import TrimHome from './pages/Trim/TrimHome'
+import TrimTrendsPage from './pages/Trim/TrimTrendsPage'
 
 export default function App() {
   return (
-    <>
-      <Header title={trimLinks.title} links={trimLinks.links} />
+    
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/trim/harvests" element={<HarvestsPage />} />
-        <Route path="/trim/data" element={<TrimData />} />
-        <Route path="/trim/supplies" element={<TrimSupplies />} />
-        <Route path="/trim/trends" element={<TrendsPage />} />
+        <Route path="/" element={<HomeLayout />}>
+          <Route index element={<HomePage />} />
+        </Route>
+        <Route path="/trim/" element={<TrimLayout />}>
+            <Route index element={<TrimHome />} />
+            <Route path="TrimTrends" element={<TrimTrendsPage />} />
+            <Route path="harvests" element={<HarvestsPage />} />
+            <Route path="data" element={<TrimData />} />
+            <Route path="supplies" element={<TrimSupplies />} />  
+        </Route>
+        <Route path="TrendsPage" element={<TrendsPage />} />
       </Routes>
-    </>
+    
   )};
 
 

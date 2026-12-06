@@ -15,11 +15,10 @@ export default function Header({ title, links }: HeaderProps) {
 <header className="header">
   <div className="header-title">
     <h1>{title}</h1>
-    <p>Track your harvest yields efficiently</p>
   </div>
   <div className="header-nav">
     {links.map(link => (
-      <NavLink key={link.path} to={link.path}>{link.label}</NavLink>
+      <NavLink key={link.path} to={link.path} end>{link.label}</NavLink>
     ))}
   </div>
 </header>
