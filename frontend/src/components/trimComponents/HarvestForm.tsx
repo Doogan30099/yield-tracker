@@ -1,14 +1,11 @@
 import { useState } from "react";
-import type { NewHarvest } from "../types";
-import { createHarvest } from "../api";
-
+import type { NewHarvest } from "../../Types/trimTypes/types";
+import { createHarvest } from "../../api";
 
 interface HarvestFormProps {
-    onAdded: () => void
-    onClose: () => void
+  onAdded: () => void;
+  onClose: () => void;
 }
-
-
 
 function HarvestForm(props: HarvestFormProps) {
   const [cycleNumber, setCycleNumber] = useState("");
@@ -28,8 +25,6 @@ function HarvestForm(props: HarvestFormProps) {
     gramsPerPlant = (gradeA + extractGrams) / plants;
   }
 
-
-
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const newHarvest: NewHarvest = {
@@ -40,11 +35,11 @@ function HarvestForm(props: HarvestFormProps) {
       grade_a_grams: gradeA,
       extraction_grams: extractGrams,
       plant_count: plants,
-      avg_potency_pct: avgPotencyPct === "" ? null : Number(avgPotencyPct) ,
+      avg_potency_pct: avgPotencyPct === "" ? null : Number(avgPotencyPct),
     };
- 
+
     try {
-      await createHarvest(newHarvest);  
+      await createHarvest(newHarvest);
       setCycleNumber("");
       setStrain("");
       setHarvestDate("");
@@ -54,13 +49,11 @@ function HarvestForm(props: HarvestFormProps) {
       setPlantCount("");
       setAvgPotencyPct("");
       props.onAdded();
-      props.onClose();  
+      props.onClose();
     } catch (error) {
       console.error("Failed to create harvest", error);
     }
-  
-  
-}
+  }
 
   return (
     <div>
@@ -143,17 +136,13 @@ function HarvestForm(props: HarvestFormProps) {
         </p>
         <div className="form-buttons">
           <button type="submit">Add Harvest</button>
-          <button type="button" onClick={props.onClose}>Cancel</button>
+          <button type="button" onClick={props.onClose}>
+            Cancel
+          </button>
         </div>
-          
-          
-      
-        
-
       </form>
     </div>
   );
 }
 
-
-export default HarvestForm
+export default HarvestForm;
