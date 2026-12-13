@@ -1,4 +1,3 @@
-import React from 'react';
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 
 // Irrigation Page
