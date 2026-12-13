@@ -86,3 +86,31 @@ CREATE TABLE tasks (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     notes TEXT
 );
+
+CREATE TABLE inventory_items (
+    id SERIAL PRIMARY KEY,
+    department VARCHAR(255) NOT NULL,
+    item_name VARCHAR(255) NOT NULL,
+    qty_on_hand INT DEFAULT 0,
+    needed_qty INT DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_requests (
+    id SERIAL PRIMARY KEY,
+    department VARCHAR(255) NOT NULL,
+    item_name VARCHAR(255) NOT NULL,
+    qty_requested INT NOT NULL,
+    status VARCHAR(50) DEFAULT 'pending',
+    notes TEXT,
+    requested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE maintenance_tickets (
+    id SERIAL PRIMARY KEY,
+    room_id INT REFERENCES rooms(id),
+    description TEXT NOT NULL,
+    status VARCHAR(50) DEFAULT 'open',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    resolved_at TIMESTAMP
+);
