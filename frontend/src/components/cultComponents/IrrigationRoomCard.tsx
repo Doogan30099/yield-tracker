@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import '../../css/cultivationStyles.css';
 
 interface IrrigationRoomCardProps {
     roomName: string;
@@ -48,34 +49,40 @@ export default function IrrigationRoomCard({
         }
     };
     return (
-        <div>
-            <h2>{roomName}</h2>
-            <p>Type: {roomType}</p>
-            <p>Cycle: {cycleNumber}</p>
-            <p>Day Count: {dayCount}</p>
-            <p>Temperature: {temp}</p>
-            <p>Humidity: {humidity}</p>
-            <p>CO2 Level: {co2Level}</p>
-            <p>PAR: {par}</p>
-            <p>EC: {ec}</p>
-            <p>pH: {ph}</p>
-            <button onClick={toggleNoteForm}>
-                {isNoteFormOpen ? 'Cancel' : 'Add Note'}
-            </button>
-            {isNoteFormOpen && (
-                <div>
-                    <textarea
-                        value={noteInput}
-                        onChange={(e) => setNoteInput(e.target.value)}
-                    />
-                    <button onClick={saveNote}>Save Note</button>
-                </div>
-            )}
-            <ul>
-                {notes.map((note, index) => (
-                    <li key={index}>{note}</li>
-                ))}
-            </ul>
+        <div className="irrigation-room-card">
+            <div className="room-card-header">
+                <h2>{roomName}</h2>
+                <p>Type: {roomType}</p>
+                <p>Cycle: {cycleNumber}</p>
+                <p>Day Count: {dayCount}</p>
+            </div>
+            <div className="room-readings-grid">
+                <p>Temperature: {temp}</p>
+                <p>Humidity: {humidity}</p>
+                <p>CO2 Level: {co2Level}</p>
+                <p>PAR: {par}</p>
+                <p>EC: {ec}</p>
+                <p>pH: {ph}</p>
+            </div>
+            <div className="room-notes-section">
+                <button onClick={toggleNoteForm}>
+                    {isNoteFormOpen ? 'Cancel' : 'Add Note'}
+                </button>
+                {isNoteFormOpen && (
+                    <div>
+                        <textarea
+                            value={noteInput}
+                            onChange={(e) => setNoteInput(e.target.value)}
+                        />
+                        <button onClick={saveNote}>Save Note</button>
+                    </div>
+                )}
+                <ul>
+                    {notes.map((note, index) => (
+                        <li key={index}>{note}</li>
+                    ))}
+                </ul>
+            </div>
         </div>
     );
 }

@@ -53,7 +53,8 @@ export default function Irrigation() {
       <h1>Irrigation</h1>
       {/* Add irrigation tools and information here */}
       {fakeRoomsData.map((room) => (
-        <IrrigationRoomCard
+        <div className="irrigation-grid">
+          <IrrigationRoomCard
           key={room.roomName}
           roomName={room.roomName}
           roomType={room.roomType}
@@ -65,7 +66,8 @@ export default function Irrigation() {
           par={room.par}
           ec={room.ec}
           ph={room.ph}
-        />
+          />
+        </div>
       ))}
     </div>
   );
