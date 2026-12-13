@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import './css/cultivationStyles.css';
 import HarvestsPage from "./pages/Trim/HarvestsPage";
 import HomePage from "./pages/HomePage";
 import TrimData from "./pages/Trim/TrimData";

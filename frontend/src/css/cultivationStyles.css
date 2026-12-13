@@ -1,7 +1,7 @@
 .irrigation-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
 }
 
 .irrigation-room-card {
@@ -20,5 +20,5 @@
 .room-readings-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
 }
