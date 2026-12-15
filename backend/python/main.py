@@ -1,11 +1,12 @@
-
+from CultModels.CultRoutes import router as CultRouter
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict
 from datetime import date
 from sqlalchemy.orm import Session
 from sqlalchemy import select,func
-from database import engine, Harvest as HarvestModel
+from database import engine
 from fastapi.middleware.cors import CORSMiddleware
+from TrimModels.TrimModel import Harvest as HarvestModel
 
 
 
@@ -40,6 +41,7 @@ class HarvestCreate(BaseModel):
 
 
 app = FastAPI()
+app.include_router(CultRouter)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173","https://yield-tracker-1.onrender.com"],
