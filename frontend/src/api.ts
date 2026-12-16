@@ -3,14 +3,14 @@
 // createHarvest: POST a new harvest, check ok
 // getStats: fetch /stats, check ok, return JSON typed as Stats
 import type { Stats, Harvest, NewHarvest } from "./Types/trimTypes/types";
-import type { Room } from "./Types/CultTypes/cultivation";
+import type { Cycle, Room } from "./Types/CultTypes/cultivation";
 
 
 
 
 
 const API_URL = import.meta.env.VITE_API_URL;
-
+//Trim API functions
 export async function getHarvests(): Promise<Harvest[]> {
   const response = await fetch(`${API_URL}/harvests`);
   if (!response.ok) {
@@ -40,8 +40,18 @@ export async function getStats(): Promise<Stats> {
   return await response.json();
 }
 
+//Rooms API functions
 export async function getRooms(): Promise<Room[]> {
   const response = await fetch(`${API_URL}/rooms`);
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+}
+
+
+export async function getCycles(): Promise<Cycle[]> {
+  const response = await fetch(`${API_URL}/cycles`);
   if (!response.ok) {
     throw new Error("Network response was not ok!");
   }

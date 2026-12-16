@@ -1,7 +1,8 @@
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 import { useState, useEffect } from 'react';
-import type { Room } from '../../Types/CultTypes/cultivation';
-import { getRooms } from '../../api';
+import type { Room, Cycle } from '../../Types/CultTypes/cultivation';
+import { getRooms, getCycles } from '../../api';
+import { getDayCount } from '../../utils/cycleUtils';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -15,10 +16,16 @@ export default function Irrigation() {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  const [cycles, setCycles] = useState<Cycle[]>([]);
 
   useEffect(() => {
-    getRooms().then(setRooms).catch((err) => setError(err.message)).finally(() => setLoading(false));
+    Promise.all([getRooms(), getCycles()])
+      .then(([roomsData, cyclesData]) => {
+        setRooms(roomsData);
+        setCycles(cyclesData);
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -30,22 +37,24 @@ export default function Irrigation() {
       ) : error ? (
         <p>Error: {error}</p>
       ) : (
-        rooms.map((room) => (
-        
-          <IrrigationRoomCard
-          key={room.id}
-          roomName={room.name}
-          roomType={room.room_type}
-          cycleNumber="N/A"
-          dayCount={0}
-          temp={0}
-          humidity={0}
-          co2Level={0}
-          par={0}
-          ec={0}
-          ph={0}
-          />
-        ))
+        rooms.map((room) => {
+          const cycle = cycles.find(c => c.room_id === room.id);
+          return (
+            <IrrigationRoomCard
+              key={room.id}
+              roomName={room.name}
+              roomType={room.room_type}
+              cycleNumber={cycle ? cycle.cycle_number : "N/A"}
+              dayCount={getDayCount(cycle)}
+              temp={0}
+              humidity={0}
+              co2Level={0}
+              par={0}
+              ec={0}
+              ph={0}
+            />
+          );
+        })
       )}
       </div>
     </div>
