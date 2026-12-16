@@ -2,7 +2,6 @@ import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCa
 import { useState, useEffect } from 'react';
 import type { Room, Cycle } from '../../Types/CultTypes/cultivation';
 import { getRooms, getCycles } from '../../api';
-import { getDayCount } from '../../utils/cycleUtils';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -19,7 +18,7 @@ export default function Irrigation() {
   const [cycles, setCycles] = useState<Cycle[]>([]);
 
   useEffect(() => {
-    Promise.all([getRooms(), getCycles()])
+    Promise.all([getRooms(), getCycles(true)])
       .then(([roomsData, cyclesData]) => {
         setRooms(roomsData);
         setCycles(cyclesData);
@@ -38,14 +37,13 @@ export default function Irrigation() {
         <p>Error: {error}</p>
       ) : (
         rooms.map((room) => {
-          const cycle = cycles.find(c => c.room_id === room.id);
+          const roomCycles = cycles.filter(c => c.room_id === room.id);
           return (
             <IrrigationRoomCard
               key={room.id}
               roomName={room.name}
               roomType={room.room_type}
-              cycleNumber={cycle ? cycle.cycle_number : "N/A"}
-              dayCount={getDayCount(cycle)}
+              cycles={roomCycles}
               temp={0}
               humidity={0}
               co2Level={0}

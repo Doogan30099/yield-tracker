@@ -50,8 +50,12 @@ export async function getRooms(): Promise<Room[]> {
 }
 
 
-export async function getCycles(): Promise<Cycle[]> {
-  const response = await fetch(`${API_URL}/cycles`);
+export async function getCycles(active: boolean = false): Promise<Cycle[]> {
+  let url = `${API_URL}/cycles`;
+  if (active) {
+    url += "?active=true";
+  }
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error("Network response was not ok!");
   }

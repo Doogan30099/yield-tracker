@@ -20,9 +20,13 @@ def get_all_rooms():
         return rooms
 
 @router.get("/cycles", response_model=list[CycleDBSchema])
-def get_all_cycles():
+def get_all_cycles(active: bool = False, current_stage: str | None = None):
     with Session(engine) as session:
         stmt = select(CycleDB)
+        if active:
+            stmt = stmt.where(CycleDB.date_harvested.is_(None))
+        if current_stage:
+            stmt = stmt.where(CycleDB.current_stage == current_stage)
         result = session.execute(stmt)
         cycles = result.scalars().all()
         return cycles
