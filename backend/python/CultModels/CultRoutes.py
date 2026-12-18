@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB
+from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB, EnvironmentalReadingsDBSchema, EnvironmentalReadingsDB
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from database import engine
@@ -30,3 +30,18 @@ def get_all_cycles(active: bool = False, current_stage: str | None = None):
         result = session.execute(stmt)
         cycles = result.scalars().all()
         return cycles
+
+@router.get("/environmental_readings", response_model=list[EnvironmentalReadingsDBSchema])
+def get_all_environmental_readings(latest: bool = False, room_id: int | None = None):
+    with Session(engine) as session:
+        stmt = select(EnvironmentalReadingsDB)
+        if latest:
+            stmt = stmt.distinct(EnvironmentalReadingsDB.room_id).order_by(EnvironmentalReadingsDB.room_id.desc(), EnvironmentalReadingsDB.reading_date.desc(), EnvironmentalReadingsDB.recorded_at.desc())
+        else:
+            stmt = stmt.order_by(EnvironmentalReadingsDB.reading_date.desc(), EnvironmentalReadingsDB.recorded_at.desc())
+        if room_id is not None:
+            stmt = stmt.where(EnvironmentalReadingsDB.room_id == room_id)
+        result = session.execute(stmt)
+        readings = result.scalars().all()
+        return readings
+

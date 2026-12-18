@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Mapped,mapped_column
-from datetime import date
-from sqlalchemy import String, ForeignKey
+from datetime import date, datetime
+from sqlalchemy import String, ForeignKey, Text, Numeric
 from database import Base
 
 
@@ -46,6 +46,29 @@ class CycleDB(Base):
     trim_end_date: Mapped[date| None] = mapped_column()
 
 
+class EnvironmentalReadingsDB(Base):
+    __tablename__ = "environmental_readings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), nullable=False)
+    cycle_number: Mapped[str | None] = mapped_column(String(50))
+    reading_date: Mapped[date] = mapped_column()
+    recorded_at: Mapped[datetime | None] = mapped_column()
+    temperature: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    humidity: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    co2_level: Mapped[float | None] = mapped_column(Numeric(10, 2))
+    par: Mapped[float | None] = mapped_column(Numeric(10, 2))
+    notes: Mapped[str | None] = mapped_column(Text)
 
 
-
+class EnvironmentalReadingsDBSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    room_id: int
+    cycle_number: str | None
+    reading_date: date
+    recorded_at: datetime | None
+    temperature: float | None
+    humidity: float | None
+    co2_level: float | None
+    par: float | None
+    notes: str | None
