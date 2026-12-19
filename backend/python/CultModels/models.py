@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Mapped,mapped_column
-from datetime import date, datetime
-from sqlalchemy import String, ForeignKey, Text, Numeric
+from datetime import date, datetime, time
+from sqlalchemy import String, ForeignKey, Text, Numeric,Time
 from database import Base
 
 
@@ -71,4 +71,36 @@ class EnvironmentalReadingsDBSchema(BaseModel):
     humidity: float | None
     co2_level: float | None
     par: float | None
+    notes: str | None
+
+
+
+class RoomFeedReadingsDB(Base): 
+    __tablename__="room_feed_readings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), nullable=False)
+    reading_date: Mapped[date] = mapped_column()
+    recorded_at: Mapped[datetime] = mapped_column()
+    ec: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    ph: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    p1_time: Mapped[time | None] = mapped_column(Time)
+    p1_amount: Mapped[int | None] = mapped_column()
+    p2_time: Mapped[time | None] = mapped_column(Time)
+    p2_amount: Mapped[int | None] = mapped_column()
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+
+class RoomFeedReadingsDBSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int 
+    room_id: int 
+    reading_date: date
+    recorded_at: datetime
+    ec: float | None
+    ph: float | None
+    p1_time: time | None
+    p1_amount: int | None
+    p2_time: time | None
+    p2_amount: int | None
     notes: str | None
