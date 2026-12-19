@@ -17,3 +17,16 @@ export interface Cycle {
   trim_start_date: string | null;
   trim_end_date: string | null;
 }
+
+export interface EnvironmentalReading {
+  id: number;
+  room_id: number;
+  cycle_number: string | null;
+  reading_date: string;
+  recorded_at: string | null;
+  temperature: number | null;
+  humidity: number | null;
+  co2_level: number | null;
+  par: number | null;
+  notes: string | null;
+}

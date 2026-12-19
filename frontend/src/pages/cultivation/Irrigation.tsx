@@ -1,7 +1,7 @@
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 import { useState, useEffect } from 'react';
-import type { Room, Cycle } from '../../Types/CultTypes/cultivation';
-import { getRooms, getCycles } from '../../api';
+import type { Room, Cycle, EnvironmentalReading } from '../../Types/CultTypes/cultivation';
+import { getRooms, getCycles, getEnvironmentalReadings } from '../../api';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -16,12 +16,15 @@ export default function Irrigation() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [cycles, setCycles] = useState<Cycle[]>([]);
+  const [environmentalReadings, setEnvironmentalReadings] = useState<EnvironmentalReading[]>([]);
+
 
   useEffect(() => {
-    Promise.all([getRooms(), getCycles(true)])
-      .then(([roomsData, cyclesData]) => {
+    Promise.all([getRooms(), getCycles(true), getEnvironmentalReadings(true)])
+      .then(([roomsData, cyclesData, environmentalReadingsData]) => {
         setRooms(roomsData);
         setCycles(cyclesData);
+        setEnvironmentalReadings(environmentalReadingsData);
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -38,18 +41,19 @@ export default function Irrigation() {
       ) : (
         rooms.map((room) => {
           const roomCycles = cycles.filter(c => c.room_id === room.id);
+          const readings = environmentalReadings.filter(er => er.room_id === room.id);
           return (
             <IrrigationRoomCard
               key={room.id}
               roomName={room.name}
               roomType={room.room_type}
               cycles={roomCycles}
-              temp={0}
-              humidity={0}
-              co2Level={0}
-              par={0}
-              ec={0}
-              ph={0}
+              temp={readings.length > 0 ? readings[0].temperature ?? null : null}
+              humidity={readings.length > 0 ? readings[0].humidity ?? null : null}
+              co2Level={readings.length > 0 ? readings[0].co2_level ?? null : null}
+              par={readings.length > 0 ? readings[0].par ?? null : null}
+              ec={null}
+              ph={null}
             />
           );
         })

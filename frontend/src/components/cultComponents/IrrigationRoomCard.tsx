@@ -7,12 +7,12 @@ interface IrrigationRoomCardProps {
   roomName: string;
   roomType: string;
   cycles: Cycle[];
-  temp: number;
-  humidity: number;
-  co2Level: number;
-  par: number;
-  ec: number;
-  ph: number;
+  temp: number | null;
+  humidity: number | null;
+  co2Level: number | null;
+  par: number | null;
+  ec: number | null;
+  ph: number | null;
 }
 // add a boolean state for whether the note form is open (starts as false)
 // add a button that toggles that state (e.g. "Add Note" when closed, "Cancel" when open)
@@ -65,12 +65,12 @@ export default function IrrigationRoomCard({
       </div>
 
       <div className="room-readings-grid">
-        <p>Temperature: {temp}</p>
-        <p>Humidity: {humidity}</p>
-        <p>CO2 Level: {co2Level}</p>
-        <p>PAR: {par}</p>
-        <p>EC: {ec}</p>
-        <p>pH: {ph}</p>
+        <p>Temperature: {temp ?? "--"} </p>
+        <p>Humidity: {humidity ?? "--"} </p>
+        <p>CO2 Level: {co2Level ?? "--"} </p>
+        <p>PAR: {par ?? "--"} </p>
+        <p>EC: {ec ?? "--"} </p>
+        <p>pH: {ph ?? "--"} </p>
       </div>
       <div className="room-notes-section">
         <button onClick={toggleNoteForm}>
