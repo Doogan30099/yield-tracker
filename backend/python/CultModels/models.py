@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Mapped,mapped_column
 from datetime import date, datetime, time
-from sqlalchemy import String, ForeignKey, Text, Numeric,Time
+from sqlalchemy import String, ForeignKey, Text, Numeric,Time, func
 from database import Base
 
 
@@ -112,7 +112,7 @@ class SoilReadingsDB(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     cycle_strain_id: Mapped[int] = mapped_column(ForeignKey("cycle_strain.id"), nullable=False)
     reading_date: Mapped[date] = mapped_column()
-    recorded_at: Mapped[datetime] = mapped_column()
+    recorded_at: Mapped[datetime] = mapped_column(server_default=func.now())
     water_content: Mapped[float | None] = mapped_column(Numeric(5, 2))
     soil_ec: Mapped[float | None] = mapped_column(Numeric(5, 2))
     notes: Mapped[str | None] = mapped_column(Text)
@@ -162,3 +162,12 @@ class StrainsDBSchema(BaseModel):
     id: int
     name: str
     notes: str | None
+
+class SoilReadingCreateSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    cycle_strain_id: int
+    reading_date: date
+    water_content: float | None = None 
+    soil_ec: float | None = None
+    notes: str | None = None
+
