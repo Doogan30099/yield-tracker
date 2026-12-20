@@ -71,3 +71,11 @@ export interface Strain {
   name: string;
   notes: string | null;
 }
+
+export interface SoilReadingInput {
+  cycle_strain_id: number;
+  reading_date: string;
+  water_content: number | null;
+  soil_ec: number | null;
+  notes: string | null;
+}

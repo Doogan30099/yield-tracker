@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { getDayCount } from "../../utils/cycleUtils";
 import "../../css/cultivationStyles.css";
-import type { Cycle, CycleStrain, SoilReadings, Strain } from "../../Types/CultTypes/cultivation";
-
+import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput } from "../../Types/CultTypes/cultivation";
+import { createSoilReading } from "../../api";
 
 
 
@@ -42,8 +42,16 @@ export default function IrrigationRoomCard({
   strainNames,
 }: IrrigationRoomCardProps) {
   const [isNoteFormOpen, setIsNoteFormOpen] = useState(false);
+  const [isSoilReadingFormOpen, setIsSoilReadingFormOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
   const [notes, setNotes] = useState<string[]>([]);
+  const [mediaInputs, setMediaInputs] = useState<SoilReadings[]>(mediaReadings);
+  const [cycle_strain_id, set_cycle_strain_id] = useState("");
+  const [water_content, set_water_content] = useState("");
+  const [soil_ec, set_soil_ec] = useState("");
+  const [reading_date, set_reading_date] = useState("");
+  const [soilNotes, setSoilNotes] = useState("");
+
 
   const toggleNoteForm = () => {
     setIsNoteFormOpen(!isNoteFormOpen);
@@ -56,12 +64,31 @@ export default function IrrigationRoomCard({
       setIsNoteFormOpen(false);
     }
   };
+  const toggleSoilReadingForm = () => {
+    setIsSoilReadingFormOpen(!isSoilReadingFormOpen);
+  };
+
+  const saveSoilReading = (soilReadingInput: SoilReadingInput) => {
+    // Call the API to save the soil reading
+    createSoilReading(soilReadingInput)
+      .then((newReading) => {
+        setMediaInputs([...mediaInputs, newReading]);
+        setIsSoilReadingFormOpen(false);
+      })
+      .catch((error) => {
+        console.error("Failed to save soil reading:", error);
+      });
+  };
+
+
   return (
-    <div className="irrigation-room-card">
-      <div className="room-card-header">
-        <h2>{roomName}</h2>
-        <p>Type: {roomType}</p>
-      </div>
+    
+    <>
+        <div className="irrigation-room-card">
+        <div className="room-card-header">
+            <h2>{roomName}</h2>
+            <p>Type: {roomType}</p>
+        </div>
       <div className="room-cycles">
         {cycles.length === 0 ? (
           <p>No active cycle</p>
@@ -86,7 +113,7 @@ export default function IrrigationRoomCard({
           <p>No strains available</p>
         ) : (
           strains.map((strain) => {
-            const mediaReading = mediaReadings.find(mr => mr.cycle_strain_id === strain.id);
+            const mediaReading = mediaInputs.find(mr => mr.cycle_strain_id === strain.id);
             return (
               <div key={strain.id}>
                 <p>Strain: {strainNames.find(s => s.id === strain.strain_id)?.name ?? "--"}</p>
@@ -116,6 +143,58 @@ export default function IrrigationRoomCard({
           ))}
         </ul>
       </div>
-    </div>
-  );
+      <div className="soil-reading-section">
+        <button onClick={toggleSoilReadingForm}>
+          {isSoilReadingFormOpen ? "Cancel" : "Add Soil Reading"}
+        </button>
+        {isSoilReadingFormOpen && (
+            <div>
+               <select value={cycle_strain_id} onChange={(e) => set_cycle_strain_id(e.target.value)}>
+                 <option value="">Select Cycle Strain</option>
+                 {strains.map((strain) => (
+                   <option key={strain.id} value={strain.id}>
+                     {strainNames.find(s => s.id === strain.strain_id)?.name ?? "--"}
+                   </option>
+                 ))}
+                
+               </select>
+        
+               <input
+                 type="number"
+                 placeholder="Water Content"
+                 value={water_content}
+                 onChange={(e) => set_water_content(e.target.value)}
+               />
+               <input
+                 type="number"
+                 placeholder="Soil EC"
+                 value={soil_ec}
+                 onChange={(e) => set_soil_ec(e.target.value)}
+               />
+               <input
+                 type="date"
+                 value={reading_date}
+                 onChange={(e) => set_reading_date(e.target.value)}
+               />
+               <textarea
+                 placeholder="Notes"
+                 value={soilNotes}
+                 onChange={(e) => setSoilNotes(e.target.value)}
+               /> 
+               <button onClick={() => {
+                 if (!cycle_strain_id || !reading_date) {
+                   alert("Please fill in id and reading date");
+                   return;
+                 }
+                 saveSoilReading({ cycle_strain_id: Number(cycle_strain_id), water_content: water_content === "" ? null : Number(water_content), soil_ec: soil_ec === "" ? null : Number(soil_ec), reading_date, notes: soilNotes });
+               }}>
+                 Save Soil Reading
+               </button>
+            </div>
+        )}
+        </div>
+        </div>
+    </>
+    
+    );
 }

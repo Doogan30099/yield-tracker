@@ -3,7 +3,7 @@
 // createHarvest: POST a new harvest, check ok
 // getStats: fetch /stats, check ok, return JSON typed as Stats
 import type { Stats, Harvest, NewHarvest } from "./Types/trimTypes/types";
-import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReadings, CycleStrain, Strain } from "./Types/CultTypes/cultivation";
+import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReadings, CycleStrain, Strain, SoilReadingInput } from "./Types/CultTypes/cultivation";
 
 
 
@@ -141,6 +141,22 @@ export async function getCycleStrains( cycle_number: string | null = null): Prom
 export async function getStrains(): Promise<Strain[]> {
   const url = `${API_URL}/strains`;
   const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+}
+
+
+export async function createSoilReading(soilReadingInput: SoilReadingInput): Promise<SoilReadings> {
+  const url = `${API_URL}/soil_readings`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(soilReadingInput)
+  });
   if (!response.ok) {
     throw new Error("Network response was not ok!");
   }
