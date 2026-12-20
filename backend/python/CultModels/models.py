@@ -128,3 +128,25 @@ class SoilReadingsDBSchema(BaseModel):
     water_content: float | None
     soil_ec: float | None
     notes: str | None
+
+
+class CycleStrainDB(Base):
+    __tablename__="cycle_strain"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    cycle_number: Mapped[str] = mapped_column(String(50))
+    strain_id: Mapped[int | None] = mapped_column(ForeignKey("strains.id"))
+    date_cloned: Mapped[date | None] = mapped_column()
+    clone_count: Mapped[int | None] = mapped_column()
+    rooted_count: Mapped[int | None] = mapped_column()
+    transplanted_count: Mapped[int | None] = mapped_column()
+
+
+class CycleStrainDBSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    cycle_number: str
+    strain_id: int | None
+    date_cloned: date | None
+    clone_count: int | None
+    rooted_count: int | None
+    transplanted_count: int | None

@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB, EnvironmentalReadingsDBSchema, EnvironmentalReadingsDB, RoomFeedReadingsDBSchema, RoomFeedReadingsDB, SoilReadingsDBSchema, SoilReadingsDB  
+from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB, EnvironmentalReadingsDBSchema, EnvironmentalReadingsDB, RoomFeedReadingsDBSchema, RoomFeedReadingsDB, SoilReadingsDBSchema, SoilReadingsDB, CycleStrainDB, CycleStrainDBSchema  
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from database import engine
@@ -74,3 +74,15 @@ def get_soil_readings(latest: bool = False, cycle_strain_id: int | None = None):
         result = session.execute(stmt)
         readings = result.scalars().all()
         return readings
+
+
+@router.get("/cycle_strain", response_model=list[CycleStrainDBSchema])
+def get_cycle_strain(cycle_number:str | None = None):
+        with Session(engine) as session:
+            stmt = select(CycleStrainDB)
+            if (cycle_number):
+                stmt = stmt.filter(CycleStrainDB.cycle_number == cycle_number)
+            stmt = stmt.order_by(CycleStrainDB.id)
+            result = session.execute(stmt)
+            strain = result.scalars().all()
+            return strain 

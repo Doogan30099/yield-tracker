@@ -44,3 +44,13 @@ export interface RoomFeedReading {
   p2_amount: number | null;
   notes: string | null;
 }
+
+export interface SoilReading {
+  id: number;
+  cycle_strain_id: number;
+  reading_date: string;
+  recorded_at: string;
+  water_content: number | null;
+  soil_ec: number | null;
+  notes: string | null;
+}
