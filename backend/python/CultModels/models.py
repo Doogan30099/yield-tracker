@@ -104,3 +104,27 @@ class RoomFeedReadingsDBSchema(BaseModel):
     p2_time: time | None
     p2_amount: int | None
     notes: str | None
+
+
+
+class SoilReadingsDB(Base): 
+    __tablename__="soil_readings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    cycle_strain_id: Mapped[int] = mapped_column(ForeignKey("cycle_strain.id"), nullable=False)
+    reading_date: Mapped[date] = mapped_column()
+    recorded_at: Mapped[datetime] = mapped_column()
+    water_content: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    soil_ec: Mapped[float | None] = mapped_column(Numeric(5, 2))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+
+class SoilReadingsDBSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    cycle_strain_id: int
+    reading_date: date
+    recorded_at: datetime
+    water_content: float | None
+    soil_ec: float | None
+    notes: str | None

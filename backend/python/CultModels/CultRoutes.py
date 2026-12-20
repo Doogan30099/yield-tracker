@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB, EnvironmentalReadingsDBSchema, EnvironmentalReadingsDB, RoomFeedReadingsDBSchema, RoomFeedReadingsDB
+from CultModels.models import RoomDBSchema, RoomDB, CycleDBSchema, CycleDB, EnvironmentalReadingsDBSchema, EnvironmentalReadingsDB, RoomFeedReadingsDBSchema, RoomFeedReadingsDB, SoilReadingsDBSchema, SoilReadingsDB  
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from database import engine
@@ -56,6 +56,21 @@ def get_room_feed_readings(latest: bool = False, room_id: int | None = None):
             stmt = stmt.order_by(RoomFeedReadingsDB.reading_date.desc(), RoomFeedReadingsDB.recorded_at.desc())
         if room_id is not None:
             stmt = stmt.where(RoomFeedReadingsDB.room_id == room_id)
+        result = session.execute(stmt)
+        readings = result.scalars().all()
+        return readings
+
+
+@router.get("/soil_readings", response_model=list[SoilReadingsDBSchema])
+def get_soil_readings(latest: bool = False, cycle_strain_id: int | None = None):
+    with Session(engine) as session:
+        stmt = select(SoilReadingsDB)
+        if latest:
+            stmt = stmt.distinct(SoilReadingsDB.cycle_strain_id).order_by(SoilReadingsDB.cycle_strain_id.desc(), SoilReadingsDB.reading_date.desc(), SoilReadingsDB.recorded_at.desc())
+        else:
+            stmt = stmt.order_by(SoilReadingsDB.reading_date.desc(), SoilReadingsDB.recorded_at.desc())
+        if cycle_strain_id is not None:
+            stmt = stmt.where(SoilReadingsDB.cycle_strain_id == cycle_strain_id)
         result = session.execute(stmt)
         readings = result.scalars().all()
         return readings

@@ -3,7 +3,7 @@
 // createHarvest: POST a new harvest, check ok
 // getStats: fetch /stats, check ok, return JSON typed as Stats
 import type { Stats, Harvest, NewHarvest } from "./Types/trimTypes/types";
-import type { Cycle, Room, EnvironmentalReading } from "./Types/CultTypes/cultivation";
+import type { Cycle, Room, EnvironmentalReading, RoomFeedReading } from "./Types/CultTypes/cultivation";
 
 
 
@@ -80,4 +80,25 @@ export async function getEnvironmentalReadings(latest: boolean = false, room_id:
     throw new Error("Network response was not ok!");
   }
   return await response.json();
+}
+
+
+export async function getRoomFeedReadings(latest: boolean = false, room_id: number | null = null): Promise<RoomFeedReading[]> {
+  let url = `${API_URL}/room_feed_readings`;
+  const params : string[] = []
+  if (latest) {
+    params.push("latest=true");
+  }
+  if (room_id !== null) {
+    params.push(`room_id=${room_id}`);
+  }
+  if (params.length > 0) {
+    url += `?${params.join("&")}`;
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+
 }

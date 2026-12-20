@@ -1,7 +1,7 @@
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 import { useState, useEffect } from 'react';
-import type { Room, Cycle, EnvironmentalReading } from '../../Types/CultTypes/cultivation';
-import { getRooms, getCycles, getEnvironmentalReadings } from '../../api';
+import type { Room, Cycle, EnvironmentalReading, RoomFeedReading } from '../../Types/CultTypes/cultivation';
+import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings } from '../../api';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -17,14 +17,15 @@ export default function Irrigation() {
   const [error, setError] = useState<string | null>(null);
   const [cycles, setCycles] = useState<Cycle[]>([]);
   const [environmentalReadings, setEnvironmentalReadings] = useState<EnvironmentalReading[]>([]);
-
+  const [roomFeedReadings, setRoomFeedReadings] = useState<RoomFeedReading[]>([])
 
   useEffect(() => {
-    Promise.all([getRooms(), getCycles(true), getEnvironmentalReadings(true)])
-      .then(([roomsData, cyclesData, environmentalReadingsData]) => {
+    Promise.all([getRooms(), getCycles(true), getEnvironmentalReadings(true), getRoomFeedReadings(true)])
+      .then(([roomsData, cyclesData, environmentalReadingsData, roomFeedReadingsData]) => {
         setRooms(roomsData);
         setCycles(cyclesData);
         setEnvironmentalReadings(environmentalReadingsData);
+        setRoomFeedReadings(roomFeedReadingsData)
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -42,6 +43,7 @@ export default function Irrigation() {
         rooms.map((room) => {
           const roomCycles = cycles.filter(c => c.room_id === room.id);
           const readings = environmentalReadings.filter(er => er.room_id === room.id);
+          const feedReadings = roomFeedReadings.filter(fr => fr.room_id === room.id)
           return (
             <IrrigationRoomCard
               key={room.id}
@@ -52,8 +54,8 @@ export default function Irrigation() {
               humidity={readings.length > 0 ? readings[0].humidity ?? null : null}
               co2Level={readings.length > 0 ? readings[0].co2_level ?? null : null}
               par={readings.length > 0 ? readings[0].par ?? null : null}
-              ec={null}
-              ph={null}
+              ec={feedReadings.length > 0 ? feedReadings[0].ec ?? null : null}
+              ph={feedReadings.length > 0 ? feedReadings[0].ph ?? null : null}
             />
           );
         })
