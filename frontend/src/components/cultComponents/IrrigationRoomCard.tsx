@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { getDayCount } from "../../utils/cycleUtils";
 import "../../css/cultivationStyles.css";
-import type { Cycle } from "../../Types/CultTypes/cultivation";
+import type { Cycle, CycleStrain, SoilReadings, Strain } from "../../Types/CultTypes/cultivation";
+
+
+
 
 interface IrrigationRoomCardProps {
   roomName: string;
@@ -13,12 +16,17 @@ interface IrrigationRoomCardProps {
   par: number | null;
   ec: number | null;
   ph: number | null;
-}
-// add a boolean state for whether the note form is open (starts as false)
-// add a button that toggles that state (e.g. "Add Note" when closed, "Cancel" when open)
-// only render the form when that boolean is true (using && or a ternary)
-// inside the form, keep your noteInput state and notes[] state, and close the form after saving a note
+  strains: CycleStrain[];
+  mediaReadings: SoilReadings[];
+  strainNames: Strain[];
 
+  // for each strain in strains:
+//   find the media reading whose cycle_strain_id equals that strain's id
+//   show the strain's strain_id
+//   show that reading's water_content, or "--" if there is no reading
+//   show that reading's soil_ec, or "--" if there is no reading
+// hint: .find returns one reading, or undefined if none matches
+}
 export default function IrrigationRoomCard({
   roomName,
   roomType,
@@ -29,6 +37,9 @@ export default function IrrigationRoomCard({
   par,
   ec,
   ph,
+  strains,
+  mediaReadings,
+  strainNames,
 }: IrrigationRoomCardProps) {
   const [isNoteFormOpen, setIsNoteFormOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
@@ -71,6 +82,20 @@ export default function IrrigationRoomCard({
         <p>PAR: {par ?? "--"} </p>
         <p>EC: {ec ?? "--"} </p>
         <p>pH: {ph ?? "--"} </p>
+        {strains == null || strains.length === 0 ? (
+          <p>No strains available</p>
+        ) : (
+          strains.map((strain) => {
+            const mediaReading = mediaReadings.find(mr => mr.cycle_strain_id === strain.id);
+            return (
+              <div key={strain.id}>
+                <p>Strain: {strainNames.find(s => s.id === strain.strain_id)?.name ?? "--"}</p>
+                <p>Water Content: {mediaReading?.water_content ?? "--"}</p>
+                <p>Soil EC: {mediaReading?.soil_ec ?? "--"}</p>
+              </div>
+            );
+          })
+        )}
       </div>
       <div className="room-notes-section">
         <button onClick={toggleNoteForm}>

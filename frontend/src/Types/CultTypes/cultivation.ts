@@ -45,12 +45,29 @@ export interface RoomFeedReading {
   notes: string | null;
 }
 
-export interface SoilReading {
+export interface SoilReadings {
   id: number;
   cycle_strain_id: number;
   reading_date: string;
   recorded_at: string;
   water_content: number | null;
   soil_ec: number | null;
+  notes: string | null;
+}
+
+
+export interface CycleStrain {
+  id: number;
+  cycle_number: string;
+  strain_id: number | null;
+  date_cloned: string | null;
+  clone_count: number | null;
+  rooted_count: number | null;
+  transplanted_count: number | null;
+}
+
+export interface Strain {
+  id: number;
+  name: string;
   notes: string | null;
 }

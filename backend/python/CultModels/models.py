@@ -150,3 +150,15 @@ class CycleStrainDBSchema(BaseModel):
     clone_count: int | None
     rooted_count: int | None
     transplanted_count: int | None
+
+class StrainsDB(Base):
+    __tablename__="strains"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(255))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+class StrainsDBSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    notes: str | None

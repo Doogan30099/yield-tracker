@@ -1,7 +1,7 @@
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 import { useState, useEffect } from 'react';
-import type { Room, Cycle, EnvironmentalReading, RoomFeedReading } from '../../Types/CultTypes/cultivation';
-import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings } from '../../api';
+import type { Room, Cycle, EnvironmentalReading, RoomFeedReading, CycleStrain,SoilReadings, Strain } from '../../Types/CultTypes/cultivation';
+import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings, getCycleStrains, getSoilReadings, getStrains } from '../../api';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -18,14 +18,22 @@ export default function Irrigation() {
   const [cycles, setCycles] = useState<Cycle[]>([]);
   const [environmentalReadings, setEnvironmentalReadings] = useState<EnvironmentalReading[]>([]);
   const [roomFeedReadings, setRoomFeedReadings] = useState<RoomFeedReading[]>([])
+  const [cycleStrains, setCycleStrains] = useState<CycleStrain[]>([])
+  const [soilReadings, setSoilReadings] = useState<SoilReadings[]>([]) 
+  const [strains, setStrains] = useState<Strain[]>([]) 
+
+
 
   useEffect(() => {
-    Promise.all([getRooms(), getCycles(true), getEnvironmentalReadings(true), getRoomFeedReadings(true)])
-      .then(([roomsData, cyclesData, environmentalReadingsData, roomFeedReadingsData]) => {
+    Promise.all([getRooms(), getCycles(true), getEnvironmentalReadings(true), getRoomFeedReadings(true), getCycleStrains(), getSoilReadings(true), getStrains()])
+      .then(([roomsData, cyclesData, environmentalReadingsData, roomFeedReadingsData, cycleStrainData, SoilReadingsData, strainsData]) => {
         setRooms(roomsData);
         setCycles(cyclesData);
         setEnvironmentalReadings(environmentalReadingsData);
-        setRoomFeedReadings(roomFeedReadingsData)
+        setRoomFeedReadings(roomFeedReadingsData);
+        setCycleStrains(cycleStrainData);
+        setSoilReadings(SoilReadingsData)
+        setStrains(strainsData)
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -44,6 +52,9 @@ export default function Irrigation() {
           const roomCycles = cycles.filter(c => c.room_id === room.id);
           const readings = environmentalReadings.filter(er => er.room_id === room.id);
           const feedReadings = roomFeedReadings.filter(fr => fr.room_id === room.id)
+          const roomCycleStrains = cycleStrains.filter(cs => roomCycles.some(rc => rc.cycle_number === cs.cycle_number))
+          const mediaReadings = soilReadings.filter(sr => roomCycleStrains.some(cs => cs.id === sr.cycle_strain_id))
+          console.log(room.name, roomCycleStrains, mediaReadings)
           return (
             <IrrigationRoomCard
               key={room.id}
@@ -56,6 +67,9 @@ export default function Irrigation() {
               par={readings.length > 0 ? readings[0].par ?? null : null}
               ec={feedReadings.length > 0 ? feedReadings[0].ec ?? null : null}
               ph={feedReadings.length > 0 ? feedReadings[0].ph ?? null : null}
+              strains={roomCycleStrains}
+              strainNames={strains}
+              mediaReadings={mediaReadings}
             />
           );
         })

@@ -3,7 +3,7 @@
 // createHarvest: POST a new harvest, check ok
 // getStats: fetch /stats, check ok, return JSON typed as Stats
 import type { Stats, Harvest, NewHarvest } from "./Types/trimTypes/types";
-import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReading } from "./Types/CultTypes/cultivation";
+import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReadings, CycleStrain, Strain } from "./Types/CultTypes/cultivation";
 
 
 
@@ -103,7 +103,7 @@ export async function getRoomFeedReadings(latest: boolean = false, room_id: numb
 
 }
 
-export async function getSoilReadings(latest: boolean = false, cycle_strain_id: number | null = null): Promise<SoilReading[]> {
+export async function getSoilReadings(latest: boolean = false, cycle_strain_id: number | null = null): Promise<SoilReadings[]> {
   let url = `${API_URL}/soil_readings`;
   const params : string[] = [];
   if (latest) {
@@ -115,6 +115,31 @@ export async function getSoilReadings(latest: boolean = false, cycle_strain_id: 
   if (params.length > 0) {
     url += `?${params.join("&")}`;
   }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+}
+
+export async function getCycleStrains( cycle_number: string | null = null): Promise<CycleStrain[]> {
+  let url = `${API_URL}/cycle_strain`;
+    const params: string[] = [];
+    if (cycle_number !== null) {
+      params.push(`cycle_number=${cycle_number}`);
+    }
+    if (params.length > 0) {
+    url += `?${params.join("&")}`;
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+}
+
+export async function getStrains(): Promise<Strain[]> {
+  const url = `${API_URL}/strains`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error("Network response was not ok!");
