@@ -52,7 +52,7 @@ class EnvironmentalReadingsDB(Base):
     room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), nullable=False)
     cycle_number: Mapped[str | None] = mapped_column(String(50))
     reading_date: Mapped[date] = mapped_column()
-    recorded_at: Mapped[datetime | None] = mapped_column()
+    recorded_at: Mapped[datetime | None] = mapped_column(server_default=func.now())
     temperature: Mapped[float | None] = mapped_column(Numeric(5, 2))
     humidity: Mapped[float | None] = mapped_column(Numeric(5, 2))
     co2_level: Mapped[float | None] = mapped_column(Numeric(10, 2))
@@ -72,6 +72,18 @@ class EnvironmentalReadingsDBSchema(BaseModel):
     co2_level: float | None
     par: float | None
     notes: str | None
+
+
+class EnvironmentalReadingCreateSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    room_id: int
+    cycle_number: str | None = None
+    reading_date: date
+    temperature: float | None = None
+    humidity: float | None = None
+    co2_level: float | None = None
+    par: float | None = None
+    notes: str | None = None
 
 
 
