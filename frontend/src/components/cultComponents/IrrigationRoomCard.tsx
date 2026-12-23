@@ -19,6 +19,7 @@ interface IrrigationRoomCardProps {
   strains: CycleStrain[];
   mediaReadings: SoilReadings[];
   strainNames: Strain[];
+  refreshSoilReadings: () => void;
 
   // for each strain in strains:
 //   find the media reading whose cycle_strain_id equals that strain's id
@@ -40,12 +41,13 @@ export default function IrrigationRoomCard({
   strains,
   mediaReadings,
   strainNames,
+  refreshSoilReadings,  
+
 }: IrrigationRoomCardProps) {
   const [isNoteFormOpen, setIsNoteFormOpen] = useState(false);
   const [isSoilReadingFormOpen, setIsSoilReadingFormOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
   const [notes, setNotes] = useState<string[]>([]);
-  const [mediaInputs, setMediaInputs] = useState<SoilReadings[]>(mediaReadings);
   const [cycle_strain_id, set_cycle_strain_id] = useState("");
   const [water_content, set_water_content] = useState("");
   const [soil_ec, set_soil_ec] = useState("");
@@ -71,9 +73,14 @@ export default function IrrigationRoomCard({
   const saveSoilReading = (soilReadingInput: SoilReadingInput) => {
     // Call the API to save the soil reading
     createSoilReading(soilReadingInput)
-      .then((newReading) => {
-        setMediaInputs([...mediaInputs, newReading]);
+      .then(() => {
+        refreshSoilReadings();
         setIsSoilReadingFormOpen(false);
+        setSoilNotes("");   
+        set_soil_ec("");
+        set_water_content("");
+        set_cycle_strain_id("");
+        set_reading_date("");
       })
       .catch((error) => {
         console.error("Failed to save soil reading:", error);
@@ -113,7 +120,7 @@ export default function IrrigationRoomCard({
           <p>No strains available</p>
         ) : (
           strains.map((strain) => {
-            const mediaReading = mediaInputs.find(mr => mr.cycle_strain_id === strain.id);
+            const mediaReading = mediaReadings.find(mr => mr.cycle_strain_id === strain.id);
             return (
               <div key={strain.id}>
                 <p>Strain: {strainNames.find(s => s.id === strain.strain_id)?.name ?? "--"}</p>

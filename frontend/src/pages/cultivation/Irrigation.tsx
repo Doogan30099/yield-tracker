@@ -11,6 +11,8 @@ import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings, get
 
 
 
+
+
 export default function Irrigation() {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,6 +40,13 @@ export default function Irrigation() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+    function refreshSoilReadings(){
+      getSoilReadings(true)
+        .then((SoilReadingsData) => setSoilReadings(SoilReadingsData))
+        .catch((err) => setError(err.message));
+
+    }
 
   return (
     <div>
@@ -70,6 +79,7 @@ export default function Irrigation() {
               strains={roomCycleStrains}
               strainNames={strains}
               mediaReadings={mediaReadings}
+              refreshSoilReadings={refreshSoilReadings}
             />
           );
         })
