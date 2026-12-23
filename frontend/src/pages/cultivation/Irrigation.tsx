@@ -1,7 +1,7 @@
 import IrrigationRoomCard from '../../components/cultComponents/IrrigationRoomCard';
 import { useState, useEffect } from 'react';
 import type { Room, Cycle, EnvironmentalReading, RoomFeedReading, CycleStrain,SoilReadings, Strain } from '../../Types/CultTypes/cultivation';
-import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings, getCycleStrains, getSoilReadings, getStrains } from '../../api';
+import { getRooms, getCycles, getEnvironmentalReadings, getRoomFeedReadings, getCycleStrains, getSoilReadings, getStrains} from '../../api';
 // Irrigation Page
 // This page will focus on the irrigation systems and practices within the cultivation department.
 // It will provide information on watering schedules, system maintenance, and water usage monitoring.
@@ -48,6 +48,12 @@ export default function Irrigation() {
 
     }
 
+    function refreshEnvironmentalReadings(){
+      getEnvironmentalReadings(true)
+        .then((environmentalReadingsData) => setEnvironmentalReadings(environmentalReadingsData))
+        .catch((err) => setError(err.message));
+    }
+
   return (
     <div>
       <h1>Irrigation</h1>
@@ -66,6 +72,7 @@ export default function Irrigation() {
           console.log(room.name, roomCycleStrains, mediaReadings)
           return (
             <IrrigationRoomCard
+              roomId={room.id}
               key={room.id}
               roomName={room.name}
               roomType={room.room_type}
@@ -80,6 +87,7 @@ export default function Irrigation() {
               strainNames={strains}
               mediaReadings={mediaReadings}
               refreshSoilReadings={refreshSoilReadings}
+              refreshEnvironmentalReadings={refreshEnvironmentalReadings}
             />
           );
         })

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { getDayCount } from "../../utils/cycleUtils";
 import "../../css/cultivationStyles.css";
-import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput } from "../../Types/CultTypes/cultivation";
-import { createSoilReading } from "../../api";
+import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput, EnvironmentalReadingInput } from "../../Types/CultTypes/cultivation";
+import { createSoilReading, createEnvironmentalReading } from "../../api";
 
 
 
 interface IrrigationRoomCardProps {
+  roomId: number;
   roomName: string;
   roomType: string;
   cycles: Cycle[];
@@ -20,6 +21,7 @@ interface IrrigationRoomCardProps {
   mediaReadings: SoilReadings[];
   strainNames: Strain[];
   refreshSoilReadings: () => void;
+  refreshEnvironmentalReadings: () => void;
 
   // for each strain in strains:
 //   find the media reading whose cycle_strain_id equals that strain's id
@@ -29,6 +31,7 @@ interface IrrigationRoomCardProps {
 // hint: .find returns one reading, or undefined if none matches
 }
 export default function IrrigationRoomCard({
+  roomId,
   roomName,
   roomType,
   cycles,
@@ -41,7 +44,8 @@ export default function IrrigationRoomCard({
   strains,
   mediaReadings,
   strainNames,
-  refreshSoilReadings,  
+  refreshSoilReadings,
+  refreshEnvironmentalReadings,
 
 }: IrrigationRoomCardProps) {
   const [isNoteFormOpen, setIsNoteFormOpen] = useState(false);
@@ -53,7 +57,13 @@ export default function IrrigationRoomCard({
   const [soil_ec, set_soil_ec] = useState("");
   const [reading_date, set_reading_date] = useState("");
   const [soilNotes, setSoilNotes] = useState("");
-
+  const [isEnvFormOpen, setIsEnvFormOpen] = useState(false);
+  const [envReadingDate, setEnvReadingDate] = useState("");
+  const [tempInput, setTempInput] = useState("");
+  const [humidityInput, setHumidityInput] = useState("");
+  const [co2LevelInput, setCo2LevelInput] = useState("");
+  const [parInput, setParInput] = useState("");
+  const [envNotes, setEnvNotes] = useState("");
 
   const toggleNoteForm = () => {
     setIsNoteFormOpen(!isNoteFormOpen);
@@ -87,12 +97,36 @@ export default function IrrigationRoomCard({
       });
   };
 
+  const toggleEnvForm = () => {
+    setIsEnvFormOpen(!isEnvFormOpen);
+  };
+
+  const saveEnvironmentalReading = (envReadingInput: EnvironmentalReadingInput) => {
+    createEnvironmentalReading(envReadingInput)
+      .then(() => {
+        refreshEnvironmentalReadings();
+        setIsEnvFormOpen(false);
+
+        setTempInput("");
+        setHumidityInput("");
+        setCo2LevelInput("");
+        setParInput("");
+        setEnvNotes("");
+        setEnvReadingDate("");
+
+      })
+      .catch((error) => {
+        console.error("Failed to save environmental reading:", error);
+      });
+  };
+
 
   return (
     
     <>
         <div className="irrigation-room-card">
         <div className="room-card-header">
+            <p>Room ID: {roomId}</p>
             <h2>{roomName}</h2>
             <p>Type: {roomType}</p>
         </div>
@@ -198,7 +232,61 @@ export default function IrrigationRoomCard({
                  Save Soil Reading
                </button>
             </div>
+            
         )}
+        </div>
+        <div className= "environmental-reading-section">
+            <button onClick={toggleEnvForm}>
+              {isEnvFormOpen ? "Cancel" : "Add Environmental Reading"}
+            </button>
+            {isEnvFormOpen && (
+              <div>
+                <input
+                  type="date"
+                  value={envReadingDate}
+                  onChange={(e) => setEnvReadingDate(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="Temperature"
+                  value={tempInput}
+                  onChange={(e) => setTempInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="Humidity"
+                  value={humidityInput}
+                  onChange={(e) => setHumidityInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="CO2 Level"
+                  value={co2LevelInput}
+                  onChange={(e) => setCo2LevelInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="PAR"
+                  value={parInput}
+                  onChange={(e) => setParInput(e.target.value)}
+                />
+                <input
+                  type="text"
+                  placeholder="Notes"
+                  value={envNotes}
+                  onChange={(e) => setEnvNotes(e.target.value)}
+                />
+                <button onClick={() => {
+                  if (!envReadingDate) {
+                    alert("Please fill in the reading date");
+                    return;
+                  }
+                  saveEnvironmentalReading({room_id: roomId, cycle_number: cycles.length > 0 ? cycles[cycles.length - 1].cycle_number : null, temperature: tempInput === "" ? null : Number(tempInput), humidity: humidityInput === "" ? null : Number(humidityInput), co2_level: co2LevelInput === "" ? null : Number(co2LevelInput), par: parInput === "" ? null : Number(parInput), reading_date: envReadingDate, notes: envNotes === "" ? null : envNotes });
+                }}>
+                  Save Environmental Reading
+                </button>
+              </div>
+            )}
         </div>
         </div>
     </>
