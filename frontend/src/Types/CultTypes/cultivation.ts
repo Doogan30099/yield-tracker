@@ -34,6 +34,7 @@ export interface EnvironmentalReading {
 export interface RoomFeedReading {
   id: number;
   room_id: number;
+  cycle_number: string | null;
   reading_date: string;
   recorded_at: string;
   ec: number |null;
@@ -81,9 +82,9 @@ export interface SoilReadingInput {
 }
 
 export interface EnvironmentalReadingInput {
-  room_id?: number;
+  room_id: number;
   cycle_number?: string | null;
-  reading_date?: string;
+  reading_date: string;
   temperature?: number | null;
   humidity?: number | null;
   co2_level?: number | null;
@@ -93,6 +94,7 @@ export interface EnvironmentalReadingInput {
 
 export interface RoomFeedReadingInput {
   room_id: number;
+  cycle_number: string | null;
   reading_date: string;
   ec: number | null;
   ph: number | null;

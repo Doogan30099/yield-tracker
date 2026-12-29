@@ -2,7 +2,7 @@ import { useState } from "react";
 import { getDayCount } from "../../utils/cycleUtils";
 import "../../css/cultivationStyles.css";
 import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput, EnvironmentalReadingInput, RoomFeedReadingInput } from "../../Types/CultTypes/cultivation";
-import { createSoilReading, createEnvironmentalReading, createRoomFeedReading, } from "../../api";
+import { createSoilReading, createEnvironmentalReading, createRoomFeedReading } from "../../api";
 
 
 
@@ -23,13 +23,6 @@ interface IrrigationRoomCardProps {
   refreshSoilReadings: () => void;
   refreshEnvironmentalReadings: () => void;
   refreshRoomFeedReadings: () => void;
-
-  // for each strain in strains:
-//   find the media reading whose cycle_strain_id equals that strain's id
-//   show the strain's strain_id
-//   show that reading's water_content, or "--" if there is no reading
-//   show that reading's soil_ec, or "--" if there is no reading
-// hint: .find returns one reading, or undefined if none matches
 }
 export default function IrrigationRoomCard({
   roomId,
@@ -92,7 +85,6 @@ export default function IrrigationRoomCard({
   };
 
   const saveSoilReading = (soilReadingInput: SoilReadingInput) => {
-    // Call the API to save the soil reading
     createSoilReading(soilReadingInput)
       .then(() => {
         refreshSoilReadings();
@@ -160,7 +152,6 @@ export default function IrrigationRoomCard({
     <>
         <div className="irrigation-room-card">
         <div className="room-card-header">
-            <p>Room ID: {roomId}</p>
             <h2>{roomName}</h2>
             <p>Type: {roomType}</p>
         </div>
@@ -261,7 +252,7 @@ export default function IrrigationRoomCard({
                    alert("Please fill in id and reading date");
                    return;
                  }
-                 saveSoilReading({ cycle_strain_id: Number(cycle_strain_id), water_content: water_content === "" ? null : Number(water_content), soil_ec: soil_ec === "" ? null : Number(soil_ec), reading_date, notes: soilNotes });
+                 saveSoilReading({ cycle_strain_id: Number(cycle_strain_id), water_content: water_content === "" ? null : Number(water_content), soil_ec: soil_ec === "" ? null : Number(soil_ec), reading_date, notes: soilNotes ? soilNotes : null });
                }}>
                  Save Soil Reading
                </button>
@@ -382,6 +373,7 @@ export default function IrrigationRoomCard({
                   }
                   saveFeedReading({
                     room_id: roomId,
+                    cycle_number: cycles.length > 0 ? cycles[cycles.length - 1].cycle_number : null,
                     ec: ecInput === "" ? null : Number(ecInput),
                     ph: phInput === "" ? null : Number(phInput),
                     p1_time: p1TimeInput === "" ? null : p1TimeInput,

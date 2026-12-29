@@ -91,6 +91,7 @@ class RoomFeedReadingsDB(Base):
     __tablename__="room_feed_readings"
     id: Mapped[int] = mapped_column(primary_key=True)
     room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), nullable=False)
+    cycle_number: Mapped[str | None] = mapped_column(String(50))
     reading_date: Mapped[date] = mapped_column()
     recorded_at: Mapped[datetime] = mapped_column(server_default=func.now())
     ec: Mapped[float | None] = mapped_column(Numeric(5, 2))
@@ -107,6 +108,7 @@ class RoomFeedReadingsDBSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int 
     room_id: int 
+    cycle_number: str | None
     reading_date: date
     recorded_at: datetime
     ec: float | None
@@ -121,6 +123,7 @@ class RoomFeedReadingsDBSchema(BaseModel):
 class RoomFeedReadingsCreateSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     room_id: int 
+    cycle_number: str | None = None
     reading_date: date
     ec: float | None = None
     ph: float | None = None
