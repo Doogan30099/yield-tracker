@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { getDayCount } from "../../utils/cycleUtils";
 import "../../css/cultivationStyles.css";
-import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput, EnvironmentalReadingInput } from "../../Types/CultTypes/cultivation";
-import { createSoilReading, createEnvironmentalReading } from "../../api";
+import type { Cycle, CycleStrain, SoilReadings, Strain, SoilReadingInput, EnvironmentalReadingInput, RoomFeedReadingInput } from "../../Types/CultTypes/cultivation";
+import { createSoilReading, createEnvironmentalReading, createRoomFeedReading, } from "../../api";
 
 
 
@@ -22,6 +22,7 @@ interface IrrigationRoomCardProps {
   strainNames: Strain[];
   refreshSoilReadings: () => void;
   refreshEnvironmentalReadings: () => void;
+  refreshRoomFeedReadings: () => void;
 
   // for each strain in strains:
 //   find the media reading whose cycle_strain_id equals that strain's id
@@ -46,8 +47,18 @@ export default function IrrigationRoomCard({
   strainNames,
   refreshSoilReadings,
   refreshEnvironmentalReadings,
+  refreshRoomFeedReadings,
 
 }: IrrigationRoomCardProps) {
+  const [isFeedFormOpen, setIsFeedFormOpen] = useState(false);
+  const [feedReadingDate, setFeedReadingDate] = useState("");
+  const [ecInput, setEcInput] = useState("");
+  const [phInput, setPhInput] = useState("");
+  const [p1TimeInput, setP1TimeInput] = useState("");
+  const [p1AmountInput, setP1AmountInput] = useState("");
+  const [p2TimeInput, setP2TimeInput] = useState("");
+  const [p2AmountInput, setP2AmountInput] = useState("");
+  const [feedNotes, setFeedNotes] = useState("");
   const [isNoteFormOpen, setIsNoteFormOpen] = useState(false);
   const [isSoilReadingFormOpen, setIsSoilReadingFormOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
@@ -117,6 +128,29 @@ export default function IrrigationRoomCard({
       })
       .catch((error) => {
         console.error("Failed to save environmental reading:", error);
+      });
+  };
+
+  const toggleFeedForm = () => {
+    setIsFeedFormOpen(!isFeedFormOpen);
+  };
+
+  const saveFeedReading = (feedReadingInput: RoomFeedReadingInput) => {
+    createRoomFeedReading(feedReadingInput)
+      .then(() => {
+        refreshRoomFeedReadings();
+        setIsFeedFormOpen(false);
+        setFeedReadingDate("");
+        setEcInput("");
+        setPhInput("");
+        setP1TimeInput("");
+        setP1AmountInput("");
+        setP2TimeInput("");
+        setP2AmountInput("");
+        setFeedNotes("");
+      })
+      .catch((error) => {
+        console.error("Failed to save feed reading:", error);
       });
   };
 
@@ -284,6 +318,83 @@ export default function IrrigationRoomCard({
                   saveEnvironmentalReading({room_id: roomId, cycle_number: cycles.length > 0 ? cycles[cycles.length - 1].cycle_number : null, temperature: tempInput === "" ? null : Number(tempInput), humidity: humidityInput === "" ? null : Number(humidityInput), co2_level: co2LevelInput === "" ? null : Number(co2LevelInput), par: parInput === "" ? null : Number(parInput), reading_date: envReadingDate, notes: envNotes === "" ? null : envNotes });
                 }}>
                   Save Environmental Reading
+                </button>
+              </div>
+            )}
+        </div>
+        <div className="feed-reading-section">
+            <button onClick={toggleFeedForm}>
+              {isFeedFormOpen ? "Cancel" : "Add Feed Reading"}
+            </button>
+            {isFeedFormOpen && (
+              <div>
+                <input
+                  type="date"
+                  value={feedReadingDate}
+                  onChange={(e) => setFeedReadingDate(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="EC"
+                  value={ecInput}
+                  onChange={(e) => setEcInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="PH"
+                  value={phInput}
+                  onChange={(e) => setPhInput(e.target.value)}
+                />
+                <input
+                  type="time"
+                  placeholder="P1 Time"
+                  value={p1TimeInput}
+                  onChange={(e) => setP1TimeInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="P1 Amount"
+                  value={p1AmountInput}
+                  onChange={(e) => setP1AmountInput(e.target.value)}
+                />
+                <input
+                  type="time"
+                  placeholder="P2 Time"
+                  value={p2TimeInput}
+                  onChange={(e) => setP2TimeInput(e.target.value)}
+                />
+                <input
+                  type="number"
+                  placeholder="P2 Amount"
+                  value={p2AmountInput}
+                  onChange={(e) => setP2AmountInput(e.target.value)}
+                />
+                <input
+                  type="text"
+                  placeholder="Notes"
+                  value={feedNotes}
+                  onChange={(e) => setFeedNotes(e.target.value)}
+                />
+                <button onClick={() => {
+                  if (!feedReadingDate) {
+                    alert("Please fill in the reading date");
+                    return;
+                  }
+                  saveFeedReading({
+                    room_id: roomId,
+                    ec: ecInput === "" ? null : Number(ecInput),
+                    ph: phInput === "" ? null : Number(phInput),
+                    p1_time: p1TimeInput === "" ? null : p1TimeInput,
+                    p1_amount:
+                      p1AmountInput === "" ? null : Number(p1AmountInput),
+                    p2_time: p2TimeInput === "" ? null : (p2TimeInput),
+                    p2_amount:
+                      p2AmountInput === "" ? null : Number(p2AmountInput),
+                    reading_date: feedReadingDate,
+                    notes: feedNotes === "" ? null : feedNotes,
+                  });
+                }}>
+                  Save Feed Reading
                 </button>
               </div>
             )}

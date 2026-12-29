@@ -54,6 +54,13 @@ export default function Irrigation() {
         .catch((err) => setError(err.message));
     }
 
+    function refreshRoomFeedReadings(){
+      getRoomFeedReadings(true)
+        .then((roomFeedReadingData) => setRoomFeedReadings(roomFeedReadingData))
+        .catch((err) => setError(err.message));
+    }
+    
+
   return (
     <div>
       <h1>Irrigation</h1>
@@ -69,7 +76,6 @@ export default function Irrigation() {
           const feedReadings = roomFeedReadings.filter(fr => fr.room_id === room.id)
           const roomCycleStrains = cycleStrains.filter(cs => roomCycles.some(rc => rc.cycle_number === cs.cycle_number))
           const mediaReadings = soilReadings.filter(sr => roomCycleStrains.some(cs => cs.id === sr.cycle_strain_id))
-          console.log(room.name, roomCycleStrains, mediaReadings)
           return (
             <IrrigationRoomCard
               roomId={room.id}
@@ -88,6 +94,7 @@ export default function Irrigation() {
               mediaReadings={mediaReadings}
               refreshSoilReadings={refreshSoilReadings}
               refreshEnvironmentalReadings={refreshEnvironmentalReadings}
+              refreshRoomFeedReadings={refreshRoomFeedReadings}
             />
           );
         })

@@ -90,3 +90,15 @@ export interface EnvironmentalReadingInput {
   par?: number | null;
   notes?: string | null;
 }
+
+export interface RoomFeedReadingInput {
+  room_id: number;
+  reading_date: string;
+  ec: number | null;
+  ph: number | null;
+  p1_time: string | null;
+  p1_amount: number | null;
+  p2_time: string | null;
+  p2_amount: number | null;
+  notes: string | null;
+}

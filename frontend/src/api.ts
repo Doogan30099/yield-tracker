@@ -3,7 +3,7 @@
 // createHarvest: POST a new harvest, check ok
 // getStats: fetch /stats, check ok, return JSON typed as Stats
 import type { Stats, Harvest, NewHarvest } from "./Types/trimTypes/types";
-import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReadings, CycleStrain, Strain, SoilReadingInput, EnvironmentalReadingInput } from "./Types/CultTypes/cultivation";
+import type { Cycle, Room, EnvironmentalReading, RoomFeedReading, SoilReadings, CycleStrain, Strain, SoilReadingInput, EnvironmentalReadingInput, RoomFeedReadingInput } from "./Types/CultTypes/cultivation";
 
 
 
@@ -177,3 +177,21 @@ export async function createEnvironmentalReading(envReadingInput: EnvironmentalR
   }
   return await response.json();
 }
+
+
+export async function createRoomFeedReading(roomFeedReadingInput: RoomFeedReadingInput): Promise<RoomFeedReading> {
+  const url = `${API_URL}/room_feed_readings`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(roomFeedReadingInput)
+  });
+  if (!response.ok) {
+    throw new Error("Network response was not ok!");
+  }
+  return await response.json();
+}
+  
+
